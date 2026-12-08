@@ -66,8 +66,8 @@ export const education = [
 export const internships = [
   {
     company: 'Alian Software',
-    duration: '6 months',
-    period: 'August 3, 2026 – Present',
+    duration: '5 months',
+    period: 'August 3, 2026 – January 3, 2027',
   },
   {
     company: 'InnoBrain Technology',
