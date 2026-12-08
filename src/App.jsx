@@ -39,8 +39,13 @@ export default function App() {
   const [loaded, setLoaded] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const lenisRef = useRef(null)
+  const pendingAnchorRef = useRef(null)
   const reducedMotion = useReducedMotion()
   const handleLoaded = useCallback(() => setLoaded(true), [])
+  /* Mobile drawer links: queue the target, scroll once the drawer closes & Lenis resumes */
+  const handleMenuNavigate = useCallback((href) => {
+    pendingAnchorRef.current = href
+  }, [])
 
   /* Smooth scrolling (Lenis) — anchors handled natively */
   useEffect(() => {
@@ -70,8 +75,17 @@ export default function App() {
   useEffect(() => {
     const locked = !loaded || menuOpen
     document.documentElement.classList.toggle('lenis-stopped', locked)
-    if (locked) lenisRef.current?.stop()
-    else lenisRef.current?.start()
+    if (locked) {
+      lenisRef.current?.stop()
+      return
+    }
+    lenisRef.current?.start()
+
+    const target = pendingAnchorRef.current
+    if (!target) return
+    pendingAnchorRef.current = null
+    if (lenisRef.current) lenisRef.current.scrollTo(target)
+    else document.querySelector(target)?.scrollIntoView({ behavior: 'smooth' })
   }, [loaded, menuOpen])
 
   const year = new Date().getFullYear()
@@ -93,7 +107,7 @@ export default function App() {
         {!loaded && <LoadingScreen onComplete={handleLoaded} />}
       </AnimatePresence>
 
-      <Header profile={profile} loaded={loaded} onMenuOpenChange={setMenuOpen} />
+      <Header profile={profile} loaded={loaded} onMenuOpenChange={setMenuOpen} onNavigate={handleMenuNavigate} />
 
       <main className="relative z-10">
         <HeroSection profile={profile} active={loaded} />
@@ -102,10 +116,7 @@ export default function App() {
         <Section id="about" title="About" subtitle="Who I am and where I'm based.">
           <div className="grid gap-6 lg:grid-cols-12">
             <p className="glass-card ink-soft relative z-10 p-6 text-base leading-relaxed md:p-8 md:text-lg lg:col-span-7">
-              I&apos;m a Computer Engineering diploma student at B &amp; B
-              Institute of Technology, building full-stack web applications with
-              React, Node.js, and modern tooling. I enjoy turning ideas into
-              working products — from UI polish to backend APIs.
+              {profile.about}
               <span
                 className="pointer-events-none absolute -top-px left-8 h-px w-24 bg-gradient-to-r from-cyan-400 to-transparent light:from-cyan-600"
                 aria-hidden="true"

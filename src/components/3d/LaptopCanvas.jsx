@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { Canvas, useFrame } from '@react-three/fiber'
 import { Float, RoundedBox, Sparkles, ContactShadows } from '@react-three/drei'
 import * as THREE from 'three'
+import { profile } from '../../data/portfolio'
 
 function useIsLightTheme() {
   const [isLight, setIsLight] = useState(
@@ -62,9 +63,9 @@ function useCodeTexture() {
     const tokens = [
       [{ t: 'const', c: '#c084fc' }, { t: ' developer', c: '#7dd3fc' }, { t: ' = {', c: '#64748b' }],
       [{ t: '  name:', c: '#7dd3fc' }, { t: " 'Aakash'", c: '#4ade80' }, { t: ',', c: '#64748b' }],
-      [{ t: '  role:', c: '#7dd3fc' }, { t: " 'Web Developer'", c: '#4ade80' }, { t: ',', c: '#64748b' }],
+      [{ t: '  role:', c: '#7dd3fc' }, { t: ` '${profile.title}'`, c: '#4ade80' }, { t: ',', c: '#64748b' }],
       [{ t: '  stack:', c: '#7dd3fc' }, { t: " ['MERN', 'React', 'Three.js']", c: '#fbbf24' }, { t: ',', c: '#64748b' }],
-      [{ t: '  status:', c: '#7dd3fc' }, { t: " 'openToWork'", c: '#4ade80' }, { t: ':', c: '#64748b' }, { t: ' true', c: '#fbbf24' }, { t: ',', c: '#64748b' }],
+      [{ t: '  openToWork:', c: '#7dd3fc' }, { t: ' true', c: '#fbbf24' }, { t: ',', c: '#64748b' }],
       [{ t: '};', c: '#c084fc' }],
     ]
 

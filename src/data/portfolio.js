@@ -1,7 +1,8 @@
 export const profile = {
   name: 'Raval Aakash',
   shortName: 'Aakash',
-  title: 'Web Developer',
+  title: 'AI Engineer',
+  roles: ['Raval Aakash', 'AI Engineer', 'MERN Stack Developer', 'Web Developer'],
   email: 'aakashraval677@gmail.com',
   phone: '+91 7862099190',
   location: 'Nadiad, Gujarat, India',
@@ -10,7 +11,9 @@ export const profile = {
   dob: '4th May 2006',
   hobbies: ['Reading books'],
   summary:
-    'Diploma student in Computer Engineering building modern web apps with the MERN stack. Focused on clean UI, solid fundamentals, and shipping real projects.',
+    'Computer Engineering diploma graduate building modern web apps with the MERN stack and AI. Focused on clean UI, solid fundamentals, and shipping real projects.',
+  about:
+    "I've completed my Diploma in Computer Engineering from B & B Institute of Technology, and I build full-stack web applications with React, Node.js, and modern tooling. I enjoy turning ideas into working products — from UI polish to backend APIs.",
   github: 'https://github.com/aakash-raval43x',
   githubHandle: 'aakash-raval43x',
   linkedin: 'https://www.linkedin.com/in/raval-aakash-9b3a252ba/',
@@ -28,11 +31,11 @@ export const skillCategories = [
   },
   {
     category: 'AI',
-    skills: ['Claude' , 'Prompt & Context Engineering', 'RAG', 'Agents', 'LLM Integration', 'MCP Server'],
+    skills: ['Claude', 'Prompt & Context Engineering', 'RAG', 'Agents', 'LLM Integration', 'MCP Server'],
   },
   {
     category: 'Tools & Version Control',
-    skills: ['Git', 'GitHub' ,'Docker'],
+    skills: ['Git', 'GitHub', 'Docker'],
   },
 ]
 
@@ -44,6 +47,7 @@ export const education = [
     school: 'B & B Institute of Technology',
     year: '2026',
     detail: 'CGPA 7.99',
+    status: 'Completed',
   },
   {
     degree: '12th Grade',
@@ -75,7 +79,7 @@ export const internships = [
     duration: '2 weeks',
     period: 'June 27, 2024 – July 10, 2024',
   },
-  
+
 ]
 
 export const projects = [
@@ -90,7 +94,7 @@ export const projects = [
     title: 'Developer Portfolio',
     description:
       'A sleek, responsive personal portfolio featuring custom CSS keyframe animations, smooth scroll interactions, and modular React components.',
-    stack: ['React', 'CSS3', 'JavaScript' ],
+    stack: ['React', 'CSS3', 'JavaScript'],
     link: '#', // Replace with your portfolio live URL when deployed
   },
 ]

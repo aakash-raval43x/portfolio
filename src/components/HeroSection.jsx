@@ -63,7 +63,7 @@ export default function HeroSection({ profile, active = true }) {
             <span className="ink-muted block text-2xl font-medium md:text-3xl">Hello, I&apos;m</span>
             <span className="text-gradient block min-h-[2.5em] sm:min-h-[1.25em] drop-shadow-[0_0_28px_rgba(56,189,248,0.25)] light:drop-shadow-none">
               <TypewriterText
-                words={['Raval Aakash', 'AI Engineer', 'MERN Stack Developer','Web Developer']}
+                words={profile.roles}
                 typingSpeed={130}
                 deletingSpeed={65}
                 pauseDuration={2400}

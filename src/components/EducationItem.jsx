@@ -1,4 +1,4 @@
-import { GraduationCap, Calendar, Award } from 'lucide-react'
+import { GraduationCap, Calendar, Award, CheckCircle2 } from 'lucide-react'
 import { motion } from 'framer-motion'
 
 export default function EducationItem({ item, index = 0 }) {
@@ -28,6 +28,11 @@ export default function EducationItem({ item, index = 0 }) {
         <span className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-slate-800/80 px-3 py-1.5 text-slate-300 light:border-slate-900/10 light:bg-slate-100 light:text-slate-700">
           <Calendar size={14} className="text-cyan-400 light:text-cyan-600" /> {item.year}
         </span>
+        {item.status && (
+          <span className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 font-bold text-emerald-300 light:border-emerald-600/25 light:text-emerald-700">
+            <CheckCircle2 size={14} /> {item.status}
+          </span>
+        )}
         {item.detail && (
           <span className="inline-flex items-center gap-1.5 rounded-lg border border-cyan-500/30 bg-cyan-500/10 px-3 py-1.5 font-bold text-cyan-300 light:border-cyan-600/25 light:text-cyan-700">
             <Award size={14} /> {item.detail}

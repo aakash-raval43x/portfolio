@@ -11,7 +11,15 @@ const navLinks = [
   { href: '#contact', label: 'Contact' },
 ]
 
-export default function Header({ profile, loaded = true, onMenuOpenChange }) {
+/**
+ * Sticky site header with desktop nav, theme toggle, and a swipeable mobile drawer.
+ * @param {object} props
+ * @param {object} props.profile - Profile data (name, shortName).
+ * @param {boolean} [props.loaded] - Whether the boot screen has finished.
+ * @param {(open: boolean) => void} [props.onMenuOpenChange] - Notified when the drawer opens/closes.
+ * @param {(href: string) => void} [props.onNavigate] - Receives the anchor picked in the drawer, to smooth-scroll after it closes.
+ */
+export default function Header({ profile, loaded = true, onMenuOpenChange, onNavigate }) {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const [activeSection, setActiveSection] = useState('about')
@@ -67,6 +75,16 @@ export default function Header({ profile, loaded = true, onMenuOpenChange }) {
     }
   }, [menuOpen, onMenuOpenChange])
 
+  /* Close the drawer when the viewport grows to desktop, so scroll isn't left locked */
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 768px)')
+    const onChange = (e) => {
+      if (e.matches) setMenuOpen(false)
+    }
+    mq.addEventListener('change', onChange)
+    return () => mq.removeEventListener('change', onChange)
+  }, [])
+
   /* Theme persistence */
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme)
@@ -82,6 +100,13 @@ export default function Header({ profile, loaded = true, onMenuOpenChange }) {
 
   const toggleTheme = () => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))
   const closeMenu = () => setMenuOpen(false)
+  /* Drawer links: skip the instant native jump; App smooth-scrolls once the drawer closes */
+  const handleDrawerLink = (e, href) => {
+    e.preventDefault()
+    window.history.pushState(null, '', href)
+    onNavigate?.(href)
+    closeMenu()
+  }
 
   return (
     <>
@@ -236,7 +261,7 @@ export default function Header({ profile, loaded = true, onMenuOpenChange }) {
                   <motion.a
                     key={link.href}
                     href={link.href}
-                    onClick={closeMenu}
+                    onClick={(e) => handleDrawerLink(e, link.href)}
                     initial={{ opacity: 0, x: 24 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: 0.06 * i, duration: 0.3 }}
@@ -253,7 +278,7 @@ export default function Header({ profile, loaded = true, onMenuOpenChange }) {
 
               <a
                 href="#contact"
-                onClick={closeMenu}
+                onClick={(e) => handleDrawerLink(e, '#contact')}
                 className="btn btn-primary mt-6 w-full !py-3 !text-xs"
               >
                 Hire Me
