@@ -1,0 +1,276 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------ */
+/*  Theme variants                                                     */
+/*  Dark is the base (default), light overrides via [data-theme=light] */
+/* ------------------------------------------------------------------ */
+@custom-variant light (&:where([data-theme='light'], [data-theme='light'] *));
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Space Grotesk', 'Plus Jakarta Sans', ui-sans-serif, sans-serif;
+  --font-mono: 'Fira Code', ui-monospace, 'SF Mono', 'Cascadia Mono', monospace;
+
+  /* Motion tokens */
+  --animate-blink: blink 1.1s steps(2, start) infinite;
+  --animate-float-y: float-y 7s ease-in-out infinite;
+  --animate-orbit-pulse: orbit-pulse 6s ease-in-out infinite;
+  --animate-spin-slow: spin 24s linear infinite;
+  --animate-shine: shine 2.75s ease-in-out infinite;
+
+  @keyframes blink {
+    to {
+      visibility: hidden;
+    }
+  }
+  @keyframes float-y {
+    0%,
+    100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-16px);
+    }
+  }
+  @keyframes orbit-pulse {
+    0%,
+    100% {
+      opacity: 0.5;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.9;
+      transform: scale(1.07);
+    }
+  }
+  @keyframes shine {
+    0% {
+      transform: translateX(-120%) skewX(-18deg);
+    }
+    60%,
+    100% {
+      transform: translateX(220%) skewX(-18deg);
+    }
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Base                                                               */
+/* ------------------------------------------------------------------ */
+@layer base {
+  html {
+    color-scheme: light;
+  }
+  html[data-theme='dark'] {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-slate-950 font-sans text-slate-200 antialiased;
+    overflow-x: hidden;
+    transition:
+      background-color 0.4s ease,
+      color 0.4s ease;
+  }
+  html[data-theme='light'] body {
+    @apply bg-slate-100 text-slate-700;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-display;
+  }
+
+  ::selection {
+    @apply bg-cyan-500/30 text-white;
+  }
+  html[data-theme='light'] ::selection {
+    @apply bg-cyan-500/25 text-slate-950;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar {
+    width: 9px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-slate-700/80;
+  }
+  html[data-theme='light'] ::-webkit-scrollbar-thumb {
+    @apply bg-slate-400/80;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-cyan-500/60;
+  }
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Components (Tailwind-only styling)                                 */
+/* ------------------------------------------------------------------ */
+@layer components {
+  /* Ink scale — switches with theme */
+  .ink {
+    @apply text-slate-100;
+    @variant light {
+      @apply text-slate-900;
+    }
+  }
+  .ink-soft {
+    @apply text-slate-300;
+    @variant light {
+      @apply text-slate-700;
+    }
+  }
+  .ink-muted {
+    @apply text-slate-400;
+    @variant light {
+      @apply text-slate-600;
+    }
+  }
+  .ink-faint {
+    @apply text-slate-500;
+    @variant light {
+      @apply text-slate-600;
+    }
+  }
+
+  /* Hairline border that switches with theme */
+  .hairline {
+    @apply border border-white/10;
+    @variant light {
+      @apply border-slate-900/12;
+    }
+  }
+
+  /* Glass surfaces */
+  .glass-card {
+    @apply rounded-2xl border border-white/10 bg-slate-900/60 backdrop-blur-xl shadow-xl shadow-slate-950/50;
+    @variant light {
+      @apply border-slate-900/12 bg-white/85 shadow-lg shadow-slate-900/10;
+    }
+  }
+  .glass-chip {
+    @apply inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-semibold backdrop-blur-md;
+    @apply border border-white/10 bg-slate-900/70;
+    @variant light {
+      @apply border-slate-900/12 bg-white/85 shadow-sm shadow-slate-900/5;
+    }
+  }
+  .nav-glass {
+    @apply border-b border-white/10 bg-slate-950/75 backdrop-blur-2xl;
+    @variant light {
+      @apply border-slate-900/10 bg-white/80;
+    }
+  }
+
+  /* Typography helpers */
+  .kicker {
+    @apply font-mono text-[11px] font-medium uppercase tracking-[0.35em] text-cyan-400;
+    @variant light {
+      @apply text-cyan-700;
+    }
+  }
+  .text-gradient {
+    @apply bg-gradient-to-r from-cyan-400 via-teal-300 to-indigo-400 bg-clip-text text-transparent;
+    @variant light {
+      @apply from-cyan-600 via-teal-600 to-indigo-600;
+    }
+  }
+  .typewriter-caret {
+    @apply animate-blink font-light text-cyan-400;
+    @variant light {
+      @apply text-cyan-600;
+    }
+  }
+
+  /* Buttons */
+  .btn {
+    @apply inline-flex select-none items-center justify-center gap-2 rounded-xl px-6 py-3.5 text-sm font-semibold transition-all duration-300;
+  }
+  .btn-primary {
+    @apply bg-gradient-to-r from-cyan-500 via-teal-500 to-indigo-600 text-white shadow-lg shadow-cyan-500/25 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-cyan-500/40 active:translate-y-0 active:scale-[0.98];
+  }
+  .btn-ghost {
+    @apply border border-white/10 bg-slate-900/80 text-slate-200 backdrop-blur-md hover:-translate-y-0.5 hover:border-cyan-500/40 hover:bg-slate-800/80 hover:text-white active:translate-y-0 active:scale-[0.98];
+    @variant light {
+      @apply border-slate-900/12 bg-white/85 text-slate-700 shadow-sm shadow-slate-900/5 hover:border-cyan-600/40 hover:bg-white hover:text-slate-950;
+    }
+  }
+  .btn-outline {
+    @apply border border-cyan-500/30 bg-slate-900/50 text-cyan-300 backdrop-blur-md hover:-translate-y-0.5 hover:border-cyan-400/60 hover:bg-slate-800/60 hover:text-white active:translate-y-0 active:scale-[0.98];
+    @variant light {
+      @apply border-cyan-600/30 bg-white/80 text-cyan-700 shadow-sm shadow-slate-900/5 hover:border-cyan-600/60 hover:bg-white hover:text-cyan-800;
+    }
+  }
+
+  /* Small highlight chips */
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-slate-900/60 px-3 py-1.5 text-xs font-semibold text-slate-400;
+    @variant light {
+      @apply border-slate-900/12 bg-white/85 text-slate-700 shadow-sm shadow-slate-900/5;
+    }
+  }
+
+  /* Decorative */
+  .pulse-dot {
+    @apply inline-block h-2.5 w-2.5 rounded-full bg-cyan-400 shadow-[0_0_10px_rgba(56,189,248,0.9)];
+    @variant light {
+      @apply bg-cyan-600 shadow-[0_0_8px_rgba(8,145,178,0.55)];
+    }
+  }
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, rgba(148, 163, 184, 0.055) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(148, 163, 184, 0.055) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+  html[data-theme='light'] .bg-grid {
+    background-image:
+      linear-gradient(to right, rgba(15, 23, 42, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(15, 23, 42, 0.045) 1px, transparent 1px);
+  }
+  .mask-fade-b {
+    -webkit-mask-image: linear-gradient(to bottom, black 25%, transparent 95%);
+    mask-image: linear-gradient(to bottom, black 25%, transparent 95%);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Lenis smooth scroll                                                */
+/* ------------------------------------------------------------------ */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Accessibility                                                      */
+/* ------------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,96 @@
+export const profile = {
+  name: 'Raval Aakash',
+  shortName: 'Aakash',
+  title: 'Web Developer',
+  email: 'aakashraval677@gmail.com',
+  phone: '+91 7862099190',
+  location: 'Nadiad, Gujarat, India',
+  address: '118, Rajendranagar, Vaniyavad, Nadiad - 387001, Gujarat, India',
+  nationality: 'Indian',
+  dob: '4th May 2006',
+  hobbies: ['Reading books'],
+  summary:
+    'Diploma student in Computer Engineering building modern web apps with the MERN stack. Focused on clean UI, solid fundamentals, and shipping real projects.',
+  github: 'https://github.com/aakash-raval43x',
+  githubHandle: 'aakash-raval43x',
+  linkedin: 'https://www.linkedin.com/in/raval-aakash-9b3a252ba/',
+  linkedinHandle: 'Raval Aakash',
+}
+
+export const skillCategories = [
+  {
+    category: 'Frontend',
+    skills: ['React.js', 'Next.js', 'JavaScript', 'Tailwind CSS', 'Bootstrap', 'HTML5', 'CSS3'],
+  },
+  {
+    category: 'Backend',
+    skills: ['Node.js', 'Express.js', 'PHP', 'MySQL', 'Python'],
+  },
+  {
+    category: 'AI',
+    skills: ['Claude' , 'Prompt & Context Engineering', 'RAG', 'Agents', 'LLM Integration', 'MCP Server'],
+  },
+  {
+    category: 'Tools & Version Control',
+    skills: ['Git', 'GitHub' ,'Docker'],
+  },
+]
+
+export const languages = ['English', 'Hindi', 'Gujarati']
+
+export const education = [
+  {
+    degree: 'Diploma in Computer Engineering',
+    school: 'B & B Institute of Technology',
+    year: '2026',
+    detail: 'CGPA 7.99',
+  },
+  {
+    degree: '12th Grade',
+    school: 'S.P.V.M Highschool',
+    year: '2023',
+    detail: '79.57%',
+  },
+  {
+    degree: '10th Grade',
+    school: 'S.P.V.M Highschool',
+    year: '2021',
+    detail: '79.83%',
+  },
+]
+
+export const internships = [
+  {
+    company: 'Alian Software',
+    duration: '6 months',
+    period: 'August 3, 2026 – Present',
+  },
+  {
+    company: 'InnoBrain Technology',
+    duration: '6 weeks',
+    period: 'May 27, 2025 – July 7, 2025',
+  },
+  {
+    company: 'Webial Technology Pvt. Ltd.',
+    duration: '2 weeks',
+    period: 'June 27, 2024 – July 10, 2024',
+  },
+  
+]
+
+export const projects = [
+  {
+    title: 'Chat Application',
+    description:
+      'Real-time messaging app built with the MERN stack — React frontend, Node.js/Express API, and MongoDB for persistent conversations.',
+    stack: ['MongoDB', 'Express', 'React', 'Node.js'],
+    link: 'https://chatapp-frontend-steel-eight.vercel.app/',
+  },
+  {
+    title: 'Developer Portfolio',
+    description:
+      'A sleek, responsive personal portfolio featuring custom CSS keyframe animations, smooth scroll interactions, and modular React components.',
+    stack: ['React', 'CSS3', 'JavaScript' ],
+    link: '#', // Replace with your portfolio live URL when deployed
+  },
+]
