@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
-import { Sun, Moon, Menu, X, ArrowUpRight } from 'lucide-react'
+import { Menu, X, ArrowUpRight } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
+
+import ThemeToggle from './ThemeToggle.jsx'
 
 const navLinks = [
   { href: '#about', label: 'About' },
@@ -23,13 +25,6 @@ export default function Header({ profile, loaded = true, onMenuOpenChange, onNav
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const [activeSection, setActiveSection] = useState('about')
-  const [theme, setTheme] = useState(() => {
-    try {
-      return localStorage.getItem('theme') === 'dark' ? 'dark' : 'light'
-    } catch {
-      return 'light'
-    }
-  })
 
   /* Scroll state + active-section spy */
   useEffect(() => {
@@ -85,20 +80,6 @@ export default function Header({ profile, loaded = true, onMenuOpenChange, onNav
     return () => mq.removeEventListener('change', onChange)
   }, [])
 
-  /* Theme persistence */
-  useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme)
-    document.documentElement.classList.toggle('dark', theme === 'dark')
-    const metaTheme = document.querySelector('meta[name="theme-color"]')
-    if (metaTheme) metaTheme.setAttribute('content', theme === 'light' ? '#f1f5f9' : '#020617')
-    try {
-      localStorage.setItem('theme', theme)
-    } catch {
-      /* storage unavailable — ignore */
-    }
-  }, [theme])
-
-  const toggleTheme = () => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))
   const closeMenu = () => setMenuOpen(false)
   /* Drawer links: skip the instant native jump; App smooth-scrolls once the drawer closes */
   const handleDrawerLink = (e, href) => {
@@ -171,26 +152,7 @@ export default function Header({ profile, loaded = true, onMenuOpenChange, onNav
             </a>
 
             {/* Theme toggle */}
-            <button
-              type="button"
-              onClick={toggleTheme}
-              className="hairline flex h-10 w-10 items-center justify-center rounded-full bg-slate-900/80 text-cyan-400 transition-all hover:border-cyan-500/50 hover:bg-slate-800 hover:text-cyan-300 active:scale-90 light:bg-white/85 light:text-slate-700 light:shadow-sm light:hover:border-cyan-600/40 light:hover:bg-white light:hover:text-cyan-700"
-              aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
-              title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
-            >
-              <AnimatePresence mode="wait" initial={false}>
-                <motion.span
-                  key={theme}
-                  initial={{ rotate: -90, opacity: 0, scale: 0.6 }}
-                  animate={{ rotate: 0, opacity: 1, scale: 1 }}
-                  exit={{ rotate: 90, opacity: 0, scale: 0.6 }}
-                  transition={{ duration: 0.25 }}
-                  className="flex"
-                >
-                  {theme === 'dark' ? <Sun size={17} /> : <Moon size={17} />}
-                </motion.span>
-              </AnimatePresence>
-            </button>
+            <ThemeToggle />
 
             {/* Mobile toggle */}
             <button

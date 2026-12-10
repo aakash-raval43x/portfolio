@@ -21,6 +21,8 @@ import {
   internships,
   projects,
 } from './data/portfolio'
+import { alianhubWork } from './data/alianhubWork'
+import { HOME_ROUTE, getRoute, useRoute } from './router.js'
 
 import Header from './components/Header.jsx'
 import HeroSection from './components/HeroSection.jsx'
@@ -34,9 +36,13 @@ import LoadingScreen from './components/LoadingScreen.jsx'
 import ScrollProgress from './components/ScrollProgress.jsx'
 import CustomCursor from './components/CustomCursor.jsx'
 import BackToTop from './components/BackToTop.jsx'
+import AlianHubWorkPage from './components/AlianHubWorkPage.jsx'
 
 export default function App() {
-  const [loaded, setLoaded] = useState(false)
+  const route = useRoute()
+  const isHome = route === HOME_ROUTE
+  /* Deep link straight to a sub-page: skip the boot screen */
+  const [loaded, setLoaded] = useState(() => getRoute() !== HOME_ROUTE)
   const [menuOpen, setMenuOpen] = useState(false)
   const lenisRef = useRef(null)
   const pendingAnchorRef = useRef(null)
@@ -88,6 +94,17 @@ export default function App() {
     else document.querySelector(target)?.scrollIntoView({ behavior: 'smooth' })
   }, [loaded, menuOpen])
 
+  /* Switching pages: start the new one at the top (but honour a deep link on first load) */
+  const firstRouteRef = useRef(true)
+  useEffect(() => {
+    if (firstRouteRef.current) {
+      firstRouteRef.current = false
+      return
+    }
+    if (lenisRef.current) lenisRef.current.scrollTo(0, { immediate: true })
+    else window.scrollTo(0, 0)
+  }, [route])
+
   const year = new Date().getFullYear()
 
   return (
@@ -104,9 +121,13 @@ export default function App() {
       <ScrollProgress />
 
       <AnimatePresence>
-        {!loaded && <LoadingScreen onComplete={handleLoaded} />}
+        {!loaded && isHome && <LoadingScreen onComplete={handleLoaded} />}
       </AnimatePresence>
 
+      {!isHome && <AlianHubWorkPage work={alianhubWork} profile={profile} />}
+
+      {isHome && (
+        <>
       <Header profile={profile} loaded={loaded} onMenuOpenChange={setMenuOpen} onNavigate={handleMenuNavigate} />
 
       <main className="relative z-10">
@@ -248,6 +269,8 @@ export default function App() {
           </div>
         </Section>
       </main>
+        </>
+      )}
 
       <footer className="relative z-10 border-t border-white/10 py-8 light:border-slate-900/10">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-4 md:flex-row md:px-8">

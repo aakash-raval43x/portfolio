@@ -66,8 +66,13 @@ export const education = [
 export const internships = [
   {
     company: 'Alian Software',
+    role: 'AI Engineer Intern',
     duration: '5 months',
     period: 'August 3, 2026 – January 3, 2027',
+    summary:
+      'Built live AI features inside AlianHub, the company’s project management platform — an in-app AI assistant and an MCP integration.',
+    workRoute: '/alianhub-work',
+    workLabel: 'View my AlianHub work',
   },
   {
     company: 'InnoBrain Technology',

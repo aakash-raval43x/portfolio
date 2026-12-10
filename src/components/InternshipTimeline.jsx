@@ -1,6 +1,14 @@
 import { motion } from 'framer-motion'
-import { Briefcase } from 'lucide-react'
+import { ArrowUpRight, Briefcase } from 'lucide-react'
 
+import { navigate } from '../router.js'
+
+/**
+ * Vertical timeline of internships. An entry with a `workRoute` also gets a
+ * button that opens its detailed work page.
+ * @param {object} props
+ * @param {Array<object>} props.internships - Entries from `src/data/portfolio.js`.
+ */
 export default function InternshipTimeline({ internships }) {
   return (
     <div className="relative">
@@ -33,9 +41,26 @@ export default function InternshipTimeline({ internships }) {
               <h3 className="ink text-lg font-bold transition-colors duration-300 group-hover:text-cyan-300 light:group-hover:text-cyan-700">
                 {item.company}
               </h3>
+              {item.role && (
+                <p className="ink-soft mt-1 text-sm font-semibold">{item.role}</p>
+              )}
               <p className="ink-muted mt-1.5 font-mono text-xs tracking-wide">
                 {item.duration} · {item.period}
               </p>
+              {item.summary && (
+                <p className="ink-soft mt-3 text-sm leading-relaxed">{item.summary}</p>
+              )}
+
+              {item.workRoute && (
+                <button
+                  type="button"
+                  onClick={() => navigate(item.workRoute)}
+                  className="btn btn-outline mt-4 !px-4 !py-2 !text-xs"
+                >
+                  {item.workLabel ?? 'View my work'}
+                  <ArrowUpRight size={14} />
+                </button>
+              )}
             </div>
           </motion.li>
         ))}
