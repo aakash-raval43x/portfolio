@@ -89,6 +89,15 @@ export const internships = [
 
 export const projects = [
   {
+    title: 'AlianHub — Project Management System',
+    description:
+      'Alian Software’s project management platform — projects, sprints, tasks, time logs and docs. I built its AI layer: the in-app Ask AI assistant, and an MCP integration that exposes AlianHub as tools external AI assistants can use.',
+    stack: ['React', 'Node.js', 'LLM Integration', 'AI Agents', 'MCP Server'],
+    link: 'https://demo.alianhub.com/#/6af945ee6fe030b82a87d882/ai/ask',
+    workRoute: '/alianhub-work',
+    workLabel: 'See my work on it',
+  },
+  {
     title: 'Chat Application',
     description:
       'Real-time messaging app built with the MERN stack — React frontend, Node.js/Express API, and MongoDB for persistent conversations.',

@@ -1,6 +1,15 @@
-import { ExternalLink, Folder } from 'lucide-react'
+import { ArrowUpRight, ExternalLink, Folder } from 'lucide-react'
 import { motion } from 'framer-motion'
 
+import { navigate } from '../router.js'
+
+/**
+ * Card for one project. A project with a `workRoute` also gets a button
+ * through to its detailed work page.
+ * @param {object} props
+ * @param {object} props.project - Entry from `src/data/portfolio.js`.
+ * @param {number} [props.index] - Position in the grid, for the stagger delay.
+ */
 export default function ProjectCard({ project, index = 0 }) {
   return (
     <motion.div
@@ -38,6 +47,17 @@ export default function ProjectCard({ project, index = 0 }) {
           {project.title}
         </h3>
         <p className="ink-soft mb-6 text-sm leading-relaxed md:text-base">{project.description}</p>
+
+        {project.workRoute && (
+          <button
+            type="button"
+            onClick={() => navigate(project.workRoute)}
+            className="btn btn-outline mb-6 !px-4 !py-2 !text-xs"
+          >
+            {project.workLabel ?? 'See my work'}
+            <ArrowUpRight size={14} />
+          </button>
+        )}
       </div>
 
       <div className="flex flex-wrap gap-2 border-t border-white/10 pt-4 light:border-slate-900/10">
