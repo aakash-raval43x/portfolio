@@ -54,12 +54,14 @@ export const education = [
     school: 'S.P.V.M Highschool',
     year: '2023',
     detail: '79.57%',
+    status: 'Completed',
   },
   {
     degree: '10th Grade',
     school: 'S.P.V.M Highschool',
     year: '2021',
     detail: '79.83%',
+    status: 'Completed',
   },
 ]
 
