@@ -35,7 +35,7 @@ const item = {
 export default function HeroSection({ profile, active = true }) {
   const reduced = useReducedMotion()
   const showLaptopScene = useShowLaptopScene()
-  const resumeUrl = '/AAKASH_RESUME.pdf'
+  const resumeUrl = '/documents/Raval_Aakash_Resume.pdf'
 
   return (
     <section className="relative flex items-center overflow-hidden py-12 md:min-h-[calc(100dvh-4.5rem)] md:py-20">

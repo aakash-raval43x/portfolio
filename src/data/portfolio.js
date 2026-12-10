@@ -55,6 +55,10 @@ export const education = [
     year: '2023',
     detail: '79.57%',
     status: 'Completed',
+    result: {
+      label: 'Statement of Marks — GSEB, March 2023',
+      file: '/documents/12th_marksheet.pdf',
+    },
   },
   {
     degree: '10th Grade',
@@ -62,6 +66,10 @@ export const education = [
     year: '2021',
     detail: '79.83%',
     status: 'Completed',
+    result: {
+      label: 'Statement of Marks — GSEB, May 2021',
+      file: '/documents/10th_marksheet.pdf',
+    },
   },
 ]
 
