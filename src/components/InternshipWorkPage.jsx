@@ -12,6 +12,7 @@ import {
   MapPin,
   Sparkles,
 } from 'lucide-react'
+import { SiGithub } from 'react-icons/si'
 
 import ThemeToggle from './ThemeToggle.jsx'
 import { HOME_ROUTE, navigate } from '../router.js'
@@ -23,14 +24,14 @@ const fadeUp = {
 }
 
 /**
- * Standalone page detailing the internship work done on AlianHub.
+ * Standalone page detailing the work done during one internship.
  * Written for recruiters and HR: plain-language summary, live links, then skills.
  *
  * @param {object} props
- * @param {object} props.work - Content from `src/data/alianhubWork.js`.
+ * @param {object} props.work - Content from a work module in `src/data/`.
  * @param {object} props.profile - Profile data, for the contact footer.
  */
-export default function AlianHubWorkPage({ work, profile }) {
+export default function InternshipWorkPage({ work, profile }) {
   const goHome = () => navigate(HOME_ROUTE)
 
   return (
@@ -45,7 +46,7 @@ export default function AlianHubWorkPage({ work, profile }) {
 
           <div className="flex items-center gap-3">
             <span className="ink-muted hidden font-mono text-[11px] uppercase tracking-[0.3em] sm:inline">
-              {work.product} work
+              {work.pageLabel}
             </span>
             <ThemeToggle />
           </div>
@@ -114,8 +115,8 @@ export default function AlianHubWorkPage({ work, profile }) {
             <SectionHeading
               id="live-work-heading"
               icon={BadgeCheck}
-              title="Live project work"
-              subtitle="Both features are running in the product — open them from the links below."
+              title={work.workSection.title}
+              subtitle={work.workSection.subtitle}
             />
           </motion.div>
 
@@ -165,15 +166,20 @@ export default function AlianHubWorkPage({ work, profile }) {
                   ))}
                 </ul>
 
-                <a
-                  href={item.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn-outline mt-7 !px-5 !py-2.5 !text-xs"
-                >
-                  {item.linkLabel}
-                  <ExternalLink size={14} />
-                </a>
+                <div className="mt-7 flex flex-wrap gap-3">
+                  {item.links.map((link) => (
+                    <a
+                      key={link.href}
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn-outline !px-5 !py-2.5 !text-xs"
+                    >
+                      {link.label}
+                      {link.icon === 'github' ? <SiGithub size={14} /> : <ExternalLink size={14} />}
+                    </a>
+                  ))}
+                </div>
               </motion.article>
             ))}
           </div>

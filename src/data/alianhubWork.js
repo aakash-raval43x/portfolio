@@ -7,6 +7,7 @@
 
 export const alianhubWork = {
   route: '/alianhub-work',
+  pageLabel: 'AlianHub work',
   company: 'Alian Software',
   product: 'AlianHub',
   role: 'AI Engineer Intern',
@@ -30,13 +31,22 @@ export const alianhubWork = {
     { label: 'Environment', value: 'Production product' },
   ],
 
+  workSection: {
+    title: 'Live project work',
+    subtitle: 'Both features are running in the product — open them from the links below.',
+  },
+
   /* The live work, each with a link HR / a reviewer can open and try. */
   liveWork: [
     {
       title: 'Ask AI — in-app AI assistant',
       status: 'Live',
-      href: 'https://demo.alianhub.com/#/6af945ee6fe030b82a87d882/ai/ask',
-      linkLabel: 'Open Ask AI',
+      links: [
+        {
+          href: 'https://demo.alianhub.com/#/6af945ee6fe030b82a87d882/ai/ask',
+          label: 'Open Ask AI',
+        },
+      ],
       plain:
         'A chat box inside AlianHub. A user types a normal question — “what is overdue in this sprint?”, “summarise this task for me”, “who is free this week?” — and gets an answer built from their own live workspace, instead of having to dig through screens and filters.',
       work: [
@@ -51,8 +61,12 @@ export const alianhubWork = {
     {
       title: 'MCP integration — AlianHub as tools for AI assistants',
       status: 'Live',
-      href: 'https://demo.alianhub.com/#/6af945ee6fe030b82a87d882/ai/customize',
-      linkLabel: 'Open MCP integration',
+      links: [
+        {
+          href: 'https://demo.alianhub.com/#/6af945ee6fe030b82a87d882/ai/customize',
+          label: 'Open MCP integration',
+        },
+      ],
       plain:
         'MCP (Model Context Protocol) is the standard that lets an outside AI assistant plug into a system and actually use it. This screen is where a workspace connects AlianHub to an AI client — so the assistant can list projects, search tasks, create a task or log time on the user’s behalf, from wherever they already work.',
       work: [

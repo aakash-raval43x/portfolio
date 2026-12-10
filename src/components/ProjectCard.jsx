@@ -1,5 +1,6 @@
 import { ArrowUpRight, ExternalLink, Folder } from 'lucide-react'
 import { motion } from 'framer-motion'
+import { SiGithub } from 'react-icons/si'
 
 import { navigate } from '../router.js'
 
@@ -30,17 +31,31 @@ export default function ProjectCard({ project, index = 0 }) {
             <Folder size={22} />
           </div>
 
-          {project.link && project.link !== '#' && (
-            <a
-              href={project.link}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-xl border border-white/10 bg-slate-800/50 p-2.5 text-slate-400 transition-all duration-300 hover:border-cyan-500/40 hover:bg-slate-800 hover:text-cyan-300 light:border-slate-900/10 light:bg-slate-100 light:text-slate-600 light:hover:border-cyan-600/40 light:hover:bg-white light:hover:text-cyan-700"
-              aria-label={`View live demo for ${project.title}`}
-            >
-              <ExternalLink size={18} />
-            </a>
-          )}
+          <div className="flex items-center gap-2">
+            {project.repo && (
+              <a
+                href={project.repo}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-xl border border-white/10 bg-slate-800/50 p-2.5 text-slate-400 transition-all duration-300 hover:border-cyan-500/40 hover:bg-slate-800 hover:text-cyan-300 light:border-slate-900/10 light:bg-slate-100 light:text-slate-600 light:hover:border-cyan-600/40 light:hover:bg-white light:hover:text-cyan-700"
+                aria-label={`View source code for ${project.title}`}
+              >
+                <SiGithub size={18} />
+              </a>
+            )}
+
+            {project.link && project.link !== '#' && (
+              <a
+                href={project.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-xl border border-white/10 bg-slate-800/50 p-2.5 text-slate-400 transition-all duration-300 hover:border-cyan-500/40 hover:bg-slate-800 hover:text-cyan-300 light:border-slate-900/10 light:bg-slate-100 light:text-slate-600 light:hover:border-cyan-600/40 light:hover:bg-white light:hover:text-cyan-700"
+                aria-label={`View live demo for ${project.title}`}
+              >
+                <ExternalLink size={18} />
+              </a>
+            )}
+          </div>
         </div>
 
         <h3 className="ink mb-3 text-xl font-bold transition-colors duration-300 group-hover:text-cyan-300 md:text-2xl light:group-hover:text-cyan-700">

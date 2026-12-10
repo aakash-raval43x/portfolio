@@ -78,8 +78,13 @@ export const internships = [
   },
   {
     company: 'InnoBrain Technology',
+    role: 'Full-Stack Developer Intern',
     duration: '6 weeks',
     period: 'May 27, 2025 – July 7, 2025',
+    summary:
+      'Learned full-stack web development and shipped a live real-time chat application — React front end, Express/Node API, MySQL and Socket.IO.',
+    workRoute: '/innobrain-work',
+    workLabel: 'View my InnoBrain work',
   },
   {
     company: 'Webial Technology Pvt. Ltd.',
@@ -102,9 +107,12 @@ export const projects = [
   {
     title: 'Chat Application',
     description:
-      'Real-time messaging app built with the MERN stack — React frontend, Node.js/Express API, and MongoDB for persistent conversations.',
-    stack: ['MongoDB', 'Express', 'React', 'Node.js'],
+      'Real-time one-to-one messaging built during my InnoBrain internship — React front end, Node.js/Express API, Socket.IO for instant delivery and typing indicators, JWT auth, and MySQL for persistent conversations.',
+    stack: ['React', 'Node.js', 'Express', 'Socket.IO', 'MySQL'],
     link: 'https://chatapp-frontend-steel-eight.vercel.app/',
+    repo: 'https://github.com/aakash-raval43x/chatapp-backend',
+    workRoute: '/innobrain-work',
+    workLabel: 'See my work on it',
   },
   {
     title: 'Developer Portfolio',

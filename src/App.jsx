@@ -22,7 +22,8 @@ import {
   projects,
 } from './data/portfolio'
 import { alianhubWork } from './data/alianhubWork'
-import { HOME_ROUTE, getRoute, useRoute } from './router.js'
+import { innobrainWork } from './data/innobrainWork'
+import { getRoute, useRoute } from './router.js'
 
 import Header from './components/Header.jsx'
 import HeroSection from './components/HeroSection.jsx'
@@ -36,13 +37,20 @@ import LoadingScreen from './components/LoadingScreen.jsx'
 import ScrollProgress from './components/ScrollProgress.jsx'
 import CustomCursor from './components/CustomCursor.jsx'
 import BackToTop from './components/BackToTop.jsx'
-import AlianHubWorkPage from './components/AlianHubWorkPage.jsx'
+import InternshipWorkPage from './components/InternshipWorkPage.jsx'
+
+/* Sub-pages, keyed by route. Anything else falls back to the portfolio. */
+const workPages = {
+  [alianhubWork.route]: alianhubWork,
+  [innobrainWork.route]: innobrainWork,
+}
 
 export default function App() {
   const route = useRoute()
-  const isHome = route === HOME_ROUTE
+  const workPage = workPages[route]
+  const isHome = !workPage
   /* Deep link straight to a sub-page: skip the boot screen */
-  const [loaded, setLoaded] = useState(() => getRoute() !== HOME_ROUTE)
+  const [loaded, setLoaded] = useState(() => Boolean(workPages[getRoute()]))
   const [menuOpen, setMenuOpen] = useState(false)
   const lenisRef = useRef(null)
   const pendingAnchorRef = useRef(null)
@@ -124,7 +132,7 @@ export default function App() {
         {!loaded && isHome && <LoadingScreen onComplete={handleLoaded} />}
       </AnimatePresence>
 
-      {!isHome && <AlianHubWorkPage work={alianhubWork} profile={profile} />}
+      {workPage && <InternshipWorkPage work={workPage} profile={profile} />}
 
       {isHome && (
         <>
