@@ -37,6 +37,7 @@ import LoadingScreen from './components/LoadingScreen.jsx'
 import ScrollProgress from './components/ScrollProgress.jsx'
 import CustomCursor from './components/CustomCursor.jsx'
 import BackToTop from './components/BackToTop.jsx'
+import SakuraRain from './components/SakuraRain.jsx'
 import InternshipWorkPage from './components/InternshipWorkPage.jsx'
 
 /* Sub-pages, keyed by route. Anything else falls back to the portfolio. */
@@ -127,6 +128,9 @@ export default function App() {
 
       {!reducedMotion && <CustomCursor />}
       <ScrollProgress />
+
+      {/* Cherry blossom petals across every page, behind the content */}
+      <SakuraRain active={loaded} />
 
       <AnimatePresence>
         {!loaded && isHome && <LoadingScreen onComplete={handleLoaded} />}

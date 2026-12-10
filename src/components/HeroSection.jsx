@@ -49,7 +49,7 @@ export default function HeroSection({ profile, active = true }) {
         aria-hidden="true"
       />
 
-      <div className="mx-auto grid w-full max-w-6xl items-center gap-14 px-4 md:px-8 lg:grid-cols-2">
+      <div className="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-14 px-4 md:px-8 lg:grid-cols-2">
         {/* Left — copy */}
         <motion.div variants={container} initial="hidden" animate={active ? 'visible' : 'hidden'}>
           <motion.div variants={item}>
