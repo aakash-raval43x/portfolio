@@ -3,6 +3,7 @@ import { FileText, ArrowUpRight, Mail, CheckCircle2, ChevronDown } from 'lucide-
 import { motion, useReducedMotion } from 'framer-motion'
 import TypewriterText from './TypewriterText'
 import FloatingTechIcons from './FloatingTechIcons'
+import HeroMascots from './HeroMascots.jsx'
 
 const LaptopCanvas = lazy(() => import('./3d/LaptopCanvas'))
 
@@ -48,6 +49,9 @@ export default function HeroSection({ profile, active = true }) {
         className="pointer-events-none absolute -left-32 bottom-0 h-[420px] w-[420px] rounded-full bg-indigo-600/10 blur-[120px] animate-orbit-pulse [animation-delay:2s]"
         aria-hidden="true"
       />
+
+      {/* Blob companions, floating behind the copy */}
+      <HeroMascots />
 
       <div className="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-14 px-4 md:px-8 lg:grid-cols-2">
         {/* Left — copy */}
