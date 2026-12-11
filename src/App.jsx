@@ -114,6 +114,13 @@ export default function App() {
     else window.scrollTo(0, 0)
   }, [route])
 
+  /* Scroll, rather than link to #top: on a work page a plain hash would change
+     the route and drop the reader back on the portfolio. */
+  const scrollToTop = useCallback(() => {
+    if (lenisRef.current) lenisRef.current.scrollTo(0)
+    else window.scrollTo({ top: 0, behavior: 'smooth' })
+  }, [])
+
   const year = new Date().getFullYear()
 
   return (
@@ -292,7 +299,7 @@ export default function App() {
         </div>
       </footer>
 
-      <BackToTop />
+      <BackToTop onScrollTop={scrollToTop} />
     </div>
   )
 }

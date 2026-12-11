@@ -5,8 +5,11 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 /**
  * Floating "Back to Top" button displayed on both mobile and desktop once
  * the user scrolls past the hero fold.
+ *
+ * @param {object} props
+ * @param {() => void} props.onScrollTop - Takes the page back to the top.
  */
-export default function BackToTop() {
+export default function BackToTop({ onScrollTop }) {
   const [visible, setVisible] = useState(false)
   const reducedMotion = useReducedMotion()
 
@@ -20,8 +23,9 @@ export default function BackToTop() {
   return (
     <AnimatePresence>
       {visible && (
-        <motion.a
-          href="#top"
+        <motion.button
+          type="button"
+          onClick={onScrollTop}
           initial={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 16, scale: 0.85 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 16, scale: 0.85 }}
@@ -31,7 +35,7 @@ export default function BackToTop() {
           title="Back to top"
         >
           <ArrowUp size={18} />
-        </motion.a>
+        </motion.button>
       )}
     </AnimatePresence>
   )
