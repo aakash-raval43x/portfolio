@@ -81,13 +81,22 @@ const CAST = [
   { key: 'teal', variant: 'flower', gradient: ['#5eead4', '#0d9488'], face: 'calm' },
 ]
 
-/* Below xl the page fills the window edge to edge and there is nowhere to
-   stand without covering something, so the margin crew sits those sizes out. */
-const MARGIN_SIDE = {
-  left: 'hidden xl:block xl:left-[0.7%] 2xl:left-[1.6%]',
-  right: 'hidden xl:block xl:right-[0.7%] 2xl:right-[1.6%]',
+/* From xl up there is a gutter either side of the centred column, which is the
+   tidiest place to stand. */
+const GUTTER = {
+  left: 'xl:bottom-auto xl:left-[0.7%] 2xl:left-[1.6%]',
+  right: 'xl:right-[0.7%] 2xl:right-[1.6%]',
 }
-const MARGIN_SIZE = 'xl:h-11 xl:w-11 2xl:h-14 2xl:w-14'
+
+/* Narrower than that the page runs edge to edge and there is no gutter, so the
+   pair moves into the quiet bands a section leaves above its kicker and below
+   its last row - measured at ~88px and ~120px on a phone. */
+const BAND = {
+  top: 'right-3 top-3',
+  bottom: 'bottom-5 left-3',
+}
+
+const SIZE = 'h-9 w-9 sm:h-11 sm:w-11 xl:h-11 xl:w-11 2xl:h-14 2xl:w-14'
 
 /* Written out in full: Tailwind reads these files as text, so a class name
    pieced together at runtime would never make it into the stylesheet. */
@@ -95,7 +104,8 @@ const HIGH = ['xl:top-[14%]', 'xl:top-[23%]', 'xl:top-[32%]', 'xl:top-[41%]']
 const LOW = ['xl:top-[48%]', 'xl:top-[57%]', 'xl:top-[66%]', 'xl:top-[75%]']
 
 /**
- * Two companions for a section or page, standing in the side margins.
+ * Two companions for a section or page: in the side margins where there are
+ * margins, and in the section's own empty bands where there are not.
  * The pair, their heights and their timings all shift with the seed, so no two
  * stretches of the page look alike.
  *
@@ -113,14 +123,17 @@ export function marginCrew(seed) {
       key: `${seed}-left`,
       float: 6.5 + (n % 4) * 0.7,
       delay: (n % 5) * 0.4,
-      className: `${MARGIN_SIDE.left} ${MARGIN_SIZE} ${HIGH[n % HIGH.length]}`,
+      /* A short drift: in a band only ~88px tall there is little room to rise */
+      travel: 6,
+      className: `${BAND.bottom} ${SIZE} ${GUTTER.left} ${HIGH[n % HIGH.length]}`,
     },
     {
       ...right,
       key: `${seed}-right`,
       float: 7.2 + (n % 3) * 0.8,
       delay: 1.3 + (n % 4) * 0.5,
-      className: `${MARGIN_SIDE.right} ${MARGIN_SIZE} ${LOW[(n + 1) % LOW.length]}`,
+      travel: 6,
+      className: `${BAND.top} ${SIZE} ${GUTTER.right} ${LOW[(n + 1) % LOW.length]}`,
     },
   ]
 }
