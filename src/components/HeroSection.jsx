@@ -3,7 +3,8 @@ import { FileText, ArrowUpRight, Mail, CheckCircle2, ChevronDown } from 'lucide-
 import { motion, useReducedMotion } from 'framer-motion'
 import TypewriterText from './TypewriterText'
 import FloatingTechIcons from './FloatingTechIcons'
-import HeroMascots from './HeroMascots.jsx'
+import BlobCompanions from './BlobCompanions.jsx'
+import { HERO_CREW } from './blobCrews.js'
 
 const LaptopCanvas = lazy(() => import('./3d/LaptopCanvas'))
 
@@ -51,7 +52,7 @@ export default function HeroSection({ profile, active = true }) {
       />
 
       {/* Blob companions, floating behind the copy */}
-      <HeroMascots />
+      <BlobCompanions crew={HERO_CREW} />
 
       <div className="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-14 px-4 md:px-8 lg:grid-cols-2">
         {/* Left — copy */}

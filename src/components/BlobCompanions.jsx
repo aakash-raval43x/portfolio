@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useReducedMotion } from 'framer-motion'
 
 import BlobMascot from './BlobMascot.jsx'
+import usePointer from './usePointer.js'
 
 /** Distance in px at which a blob notices the cursor. */
 const ALERT_RADIUS = 240
@@ -20,81 +21,15 @@ function shuffleFace(current) {
   return options[Math.floor(Math.random() * options.length)]
 }
 
-/* Tucked into the hero's margins, clear of the copy.
-   Phones get the same crew, moved into the free band under the chips. */
-const MASCOTS = [
-  {
-    key: 'cyan',
-    face: 'wide',
-    variant: 'clover',
-    gradient: ['#67e8f9', '#0891b2'],
-    float: 7,
-    delay: 0,
-    travel: 5,
-    className:
-      'right-[4%] top-2 h-12 w-12 sm:h-14 sm:w-14 lg:right-auto lg:left-[2%] lg:top-[1%] lg:h-16 lg:w-16 xl:h-20 xl:w-20',
-  },
-  {
-    key: 'pink',
-    face: 'starry',
-    variant: 'blossom',
-    gradient: ['#f9a8d4', '#db2777'],
-    float: 8.5,
-    delay: 1.1,
-    travel: 4,
-    className:
-      'left-[5%] top-1 h-9 w-9 sm:h-12 sm:w-12 lg:left-[54%] lg:top-[2%] lg:h-16 lg:w-16',
-  },
-  {
-    key: 'teal',
-    face: 'calm',
-    variant: 'flower',
-    gradient: ['#5eead4', '#0d9488'],
-    float: 6.4,
-    delay: 2.2,
-    className:
-      /* Below 375px the hero buttons reflow onto one row and take this spot */
-      'bottom-[19%] left-[48%] h-11 w-11 sm:h-14 sm:w-14 lg:bottom-[1%] lg:left-[7%] lg:h-14 lg:w-14 xl:h-[68px] xl:w-[68px]',
-  },
-  {
-    key: 'violet',
-    face: 'wink',
-    variant: 'squircle',
-    gradient: ['#f0abfc', '#7c3aed'],
-    float: 9.2,
-    delay: 0.6,
-    className:
-      'bottom-[9%] right-[4%] h-12 w-12 sm:h-14 sm:w-14 lg:bottom-[4%] lg:right-[16%] lg:h-16 lg:w-16',
-  },
-  /* The last two only appear where there is room to spare */
-  {
-    key: 'lime',
-    variant: 'hex',
-    gradient: ['#d9f99d', '#65a30d'],
-    face: 'pill',
-    float: 7.8,
-    delay: 1.7,
-    className: 'hidden lg:block lg:right-[3%] lg:top-[28%] lg:h-14 lg:w-14 xl:h-16 xl:w-16',
-  },
-  {
-    key: 'amber',
-    variant: 'pebble',
-    gradient: ['#fde68a', '#f59e0b'],
-    face: 'happy',
-    float: 6.8,
-    delay: 3,
-    className: 'hidden lg:block lg:bottom-[5%] lg:left-[31%] lg:h-12 lg:w-12 xl:h-14 xl:w-14',
-  },
-]
-
-/* Anything in the hero a blob must never sit on top of */
+/* Anything a blob must never sit on top of */
 const CONTENT = 'h1, p, a, button, span'
 
 /* Room left around a blob: extra above, because it floats upward */
 const MARGIN = { x: 6, top: 16, bottom: 6 }
 
 /**
- * Work out which blobs would land on top of hero content at the current size,
+ * Work out which blobs would land on top of their neighbours' content at the
+ * current size,
  * so they can step aside. Hand-tuned breakpoints could not keep up with the
  * copy reflowing — the headline retypes, buttons and chips rewrap — so each
  * blob is measured against what is actually on screen.
@@ -147,15 +82,17 @@ function TrackingMascot({ mascot, pointer, still, hidden }) {
 
   useEffect(() => {
     const el = ref.current
-    if (!el || !pointer) return
+    if (!el || !pointer || hidden) return
     const rect = el.getBoundingClientRect()
+    /* Blobs further down the page need not watch a cursor nobody is pointing at them */
+    if (rect.bottom < 0 || rect.top > window.innerHeight) return
     const dx = pointer.x - (rect.left + rect.width / 2)
     const dy = pointer.y - (rect.top + rect.height / 2)
     const distance = Math.hypot(dx, dy) || 1
     /* Normalise to -1 to 1 so the eyes travel a fixed amount however far the cursor is */
     setLook({ x: dx / distance, y: dy / distance })
     setAlert(distance < ALERT_RADIUS)
-  }, [pointer])
+  }, [pointer, hidden])
 
   return (
     <div
@@ -184,16 +121,19 @@ function TrackingMascot({ mascot, pointer, still, hidden }) {
 }
 
 /**
- * A small crew of blob characters floating around the hero. Decoration only -
- * the layer never takes pointer events, so nothing underneath is blocked.
+ * A small crew of blob characters floating in the margins of whatever contains
+ * them. Drop it into any positioned element; the blobs find their own room.
+ *
+ * @param {object} props
+ * @param {Array<object>} props.crew - Entries from blobCrews.js.
  */
-export default function HeroMascots() {
+export default function BlobCompanions({ crew }) {
   const reducedMotion = useReducedMotion()
-  const [pointer, setPointer] = useState(null)
+  const pointer = usePointer(!reducedMotion)
   const [colliding, setColliding] = useState(() => new Set())
   const layerRef = useRef(null)
 
-  /* Re-measure whenever the hero can have reflowed */
+  /* Re-measure whenever the surroundings can have reflowed */
   useEffect(() => {
     const layer = layerRef.current
     if (!layer) return undefined
@@ -214,11 +154,14 @@ export default function HeroMascots() {
 
     schedule()
     const observer = new ResizeObserver(schedule)
-    const hero = layer.parentElement
-    /* The hero itself, plus the copy inside it: the headline retypes and the
-       buttons rewrap without the section ever changing size */
-    for (const el of [hero, hero?.querySelector('.z-10')]) {
-      if (el) observer.observe(el)
+    const host = layer.parentElement
+    if (host) {
+      observer.observe(host)
+      /* And the copy inside it: a headline that retypes or buttons that rewrap
+         move things around without the container itself changing size */
+      for (const child of host.children) {
+        if (child !== layer) observer.observe(child)
+      }
     }
     document.fonts?.ready.then(schedule).catch(() => {})
     window.addEventListener('resize', schedule)
@@ -235,34 +178,16 @@ export default function HeroMascots() {
     }
   }, [])
 
-  /* One rAF-throttled listener for the whole crew */
-  useEffect(() => {
-    if (reducedMotion) return undefined
-    let frame = 0
-    const onMove = (e) => {
-      if (frame) return
-      frame = requestAnimationFrame(() => {
-        frame = 0
-        setPointer({ x: e.clientX, y: e.clientY })
-      })
-    }
-    window.addEventListener('pointermove', onMove, { passive: true })
-    return () => {
-      window.removeEventListener('pointermove', onMove)
-      if (frame) cancelAnimationFrame(frame)
-    }
-  }, [reducedMotion])
-
-  /* The layer sits above the copy (z-10) so every blob is clickable, but it is
-     click-through: only the blobs themselves take a pointer, and they are
-     positioned clear of the copy, so nothing is ever covered. */
+  /* The layer sits above the copy so every blob is clickable, but it is
+     click-through: only the blobs themselves take a pointer, and they stand
+     clear of the copy, so nothing is ever covered. */
   return (
     <div
       ref={layerRef}
       className="pointer-events-none absolute inset-0 z-20 overflow-hidden"
       aria-hidden="true"
     >
-      {MASCOTS.map((mascot) => (
+      {crew.map((mascot) => (
         <TrackingMascot
           key={mascot.key}
           mascot={mascot}
